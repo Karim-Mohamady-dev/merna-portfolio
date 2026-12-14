@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميرنا | Web Designer & Developer</title>
+<meta name="description" content="بورتفوليو ميرنا — بصمم وببني مواقع وصفحات هبوط ومتاجر تبيع، طلباتها على واتساب. أكتر من 184 موقع منشور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Dancing+Script:wght@700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F1EA; --card:#FFFDF8; --border:#E3DDD3;
+  --accent:#7A2436; --cta:#9A5B6B; --cta-hover:#8A4E5E;
+  --pink:#F7E3E6; --text:#2B2320; --muted:#7A6F6A;
+  --green:#1FA855; --shadow:0 6px 24px rgba(90,50,60,.08);
+  --cover1:#5C1626; --cover2:#8A2A3F; --brush:#E8A7B4;
+}
+html[data-theme="dark"]{
+  --bg:#161616; --card:#1F1C1D; --border:#33302F;
+  --accent:#E8A7B4; --cta:#9A5B6B; --cta-hover:#A96B7B;
+  --pink:#3A242B; --text:#F2EDE9; --muted:#A79B96;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+  --cover1:#3D0F1B; --cover2:#5C1C2C; --brush:#C97E8F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px 60px}
+section{margin-top:56px}
+h2.sec-title{font-size:32px;font-weight:700}
+.sec-sub{color:var(--muted);margin-top:2px}
+.btn-cta{display:inline-flex;align-items:center;gap:8px;background:var(--cta);color:#fff;border:none;border-radius:999px;padding:11px 26px;font-size:16px;font-weight:600;transition:background .2s}
+.btn-cta:hover{background:var(--cta-hover)}
+.chip{display:inline-block;background:var(--pink);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:13px;font-weight:600}
+html[data-theme="dark"] .chip{color:#F0C4CE}
+
+/* ===== Sticky header ===== */
+#sticky{position:fixed;top:0;right:0;left:0;z-index:60;background:var(--card);border-bottom:1px solid var(--border);transform:translateY(-110%);transition:transform .35s;box-shadow:var(--shadow)}
+#sticky.show{transform:translateY(0)}
+#sticky .in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+#sticky .who{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap}
+.avatar-sm{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cover2),var(--accent));color:#FFF6EC;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;border:2px solid var(--card)}
+#sticky nav{display:flex;gap:22px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+#sticky nav::-webkit-scrollbar{display:none}
+#sticky nav a{white-space:nowrap;color:var(--muted);font-weight:500;padding:4px 2px;border-bottom:2px solid transparent}
+#sticky nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+#sticky .btn-cta{padding:8px 20px;font-size:15px;white-space:nowrap}
+
+/* ===== Hero ===== */
+.hero{margin-top:24px}
+.cover{position:relative;height:300px;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,var(--cover1),var(--cover2) 60%,#A03A50)}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,214,224,.28),transparent 45%),radial-gradient(circle at 10% 90%,rgba(255,190,205,.18),transparent 40%)}
+.cover-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;text-align:center}
+.cover-title .script{font-family:'Dancing Script',cursive;font-size:64px;color:#FFF3E4;line-height:1;transform:rotate(-3deg)}
+.cover-title .brush{margin-top:2px;background:var(--brush);border-radius:60% 40% 55% 45%/70% 60% 40% 30%;padding:2px 34px 8px;transform:rotate(-1.5deg)}
+.cover-title .serif{font-family:'Playfair Display',serif;font-weight:800;font-size:52px;color:#4A1220;letter-spacing:1px;line-height:1.15}
+.cover-tools{position:absolute;top:16px;left:16px;z-index:3;display:flex;gap:6px;background:#fff;border-radius:999px;padding:5px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+html[data-theme="dark"] .cover-tools{background:#262223}
+.cover-tools button{width:38px;height:38px;border-radius:50%;border:none;background:transparent;color:#5A4A4A;display:flex;align-items:center;justify-content:center;transition:background .2s}
+html[data-theme="dark"] .cover-tools button{color:#E8DAD6}
+.cover-tools button:hover{background:var(--pink)}
+.hero-main{display:flex;align-items:flex-end;gap:22px;padding:0 8px}
+.avatar{position:relative;width:128px;height:128px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--cover2),var(--accent));color:#FFF6EC;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;border:6px solid var(--bg);margin-top:-64px;z-index:2}
+.avatar .dot{position:absolute;bottom:8px;inset-inline-end:8px;width:22px;height:22px;border-radius:50%;background:var(--green);border:4px solid var(--bg)}
+.hero-id{flex:1;padding-bottom:6px}
+.hero-id h1{font-size:40px;font-weight:700;line-height:1.3}
+.hero-id .role{color:var(--muted);font-size:18px}
+.hero-cta{padding-bottom:14px}
+.tagline{font-size:22px;font-weight:600;margin-top:20px;padding:0 8px}
+.tagline b{color:var(--accent)}
+.meta-row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:14px;padding:0 8px;color:var(--muted)}
+.avail{display:inline-flex;align-items:center;gap:8px;background:#E4F5EA;color:#14703C;border-radius:999px;padding:4px 16px;font-weight:600;font-size:14px}
+html[data-theme="dark"] .avail{background:#17301F;color:#7BD9A0}
+.avail i{width:9px;height:9px;border-radius:50%;background:var(--green);display:block}
+.stats{display:flex;justify-content:center;gap:90px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:28px;padding:18px 0;text-align:center}
+.stats .num{font-size:34px;font-weight:700;color:var(--accent);line-height:1.2}
+.stats .lbl{color:var(--muted)}
+
+/* ===== Carousels (shared) ===== */
+.car-wrap{position:relative;margin-top:22px}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car>*{scroll-snap-align:start}
+.arrow{position:absolute;top:38%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:transform .15s}
+.arrow:hover{transform:scale(1.08)}
+.arrow.prev{inset-inline-start:-14px}
+.arrow.next{inset-inline-end:-14px}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:6px}
+.dots i{width:8px;height:8px;border-radius:999px;background:var(--border);transition:all .25s;display:block}
+.dots i.on{width:26px;background:var(--accent)}
+
+/* ===== Services ===== */
+.svc{flex:0 0 300px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.svc .ic{width:60px;height:60px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:16px}
+html[data-theme="dark"] .svc .ic{color:#F0C4CE}
+.svc h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:15px}
+
+/* ===== Marquee ===== */
+.marquee-box{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0 24px;overflow:hidden}
+.marquee-box .lbl{text-align:center;color:var(--muted);font-weight:600;margin-bottom:14px}
+.marquee{overflow:hidden;direction:ltr}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:scroll 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee .pill{direction:rtl;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:8px 24px;font-weight:600;white-space:nowrap;box-shadow:var(--shadow)}
+
+/* ===== Projects ===== */
+.proj-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.filter-box{display:flex;align-items:center;gap:10px}
+.filter-box label{color:var(--muted);font-weight:600}
+.filter-box select{font-family:inherit;font-size:15px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:9px 18px;cursor:pointer}
+#showAll{display:none;color:var(--accent);font-weight:700;border:none;background:none;font-size:15px;text-decoration:underline}
+.block{margin-top:44px}
+.block .badge{display:inline-block;background:var(--pink);color:var(--accent);border-radius:999px;padding:3px 16px;font-size:13px;font-weight:700;margin-bottom:8px}
+html[data-theme="dark"] .block .badge{color:#F0C4CE}
+.block h3{font-size:27px;font-weight:700}
+.block .desc{color:var(--muted);max-width:760px;margin-top:4px}
+.block .tags{display:flex;align-items:center;gap:14px;margin-top:12px}
+.block .count{color:var(--muted);font-size:14px}
+.work{flex:0 0 235px;width:235px;height:400px;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s;display:flex;flex-direction:column}
+.work:hover{transform:translateY(-5px)}
+.work .shot{position:relative;height:272px;flex:none;background:linear-gradient(150deg,var(--cover2),var(--accent));overflow:hidden}
+.work .shot .initial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:700;color:rgba(255,243,228,.85);font-family:'Playfair Display',serif}
+.work .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.work .info{padding:14px 16px}
+.work .info h4{font-size:17px;font-weight:700;line-height:1.45}
+.work .info p{color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:3px}
+
+/* ===== Why / values ===== */
+.values{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.value{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.value .q{font-size:44px;color:var(--accent);line-height:.6;font-family:'Playfair Display',serif}
+.value p{font-size:18px;font-weight:500;margin:14px 0 18px}
+.value h3{color:var(--accent);font-size:17px}
+
+/* ===== Process ===== */
+.proc-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.proc-head .note{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;right:12%;left:12%;border-top:2px dashed var(--border);z-index:0}
+.step{text-align:center;position:relative;z-index:1;padding:0 8px}
+.step .n{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:var(--accent);color:#FFF6EC;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;border:5px solid var(--bg)}
+html[data-theme="dark"] .step .n{color:#2B1219}
+.step h3{font-size:19px;margin-bottom:5px}
+.step p{color:var(--muted);font-size:15px}
+
+/* ===== Skills ===== */
+.skills{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.skills span{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:9px 24px;font-weight:600;box-shadow:var(--shadow)}
+
+/* ===== About ===== */
+.about h2{font-size:30px;font-weight:700;line-height:1.6;max-width:820px}
+.about p{color:var(--muted);font-size:18px;max-width:860px;margin-top:14px}
+.about-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.about-meta div{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 22px;box-shadow:var(--shadow)}
+.about-meta .k{color:var(--muted);font-size:14px}
+.about-meta .v{font-weight:700;font-size:18px;margin-top:2px}
+
+/* ===== Contact ===== */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.contact .side h2{font-size:34px;font-weight:700}
+.contact .side p{color:var(--muted);font-size:18px;margin:10px 0 22px}
+form .field{margin-bottom:16px}
+form label{display:block;font-weight:600;margin-bottom:6px}
+form input,form select,form textarea{width:100%;font-family:inherit;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;outline:none;transition:border-color .2s}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--cta)}
+form textarea{min-height:110px;resize:vertical}
+form .btn-cta{width:100%;justify-content:center;padding:14px;font-size:17px}
+
+footer{margin-top:70px;border-top:1px solid var(--border);padding-top:22px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ===== Modal ===== */
+#modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+#modal.open{display:flex}
+#modal .backdrop{position:absolute;inset:0;background:rgba(20,10,14,.72);backdrop-filter:blur(3px)}
+#modal .box{position:relative;background:var(--card);border-radius:22px;max-width:760px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#modal .mshot{position:relative;height:400px;background:linear-gradient(150deg,var(--cover2),var(--accent));overflow:hidden;border-radius:22px 22px 0 0}
+#modal .mshot .initial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:130px;font-weight:700;color:rgba(255,243,228,.85);font-family:'Playfair Display',serif}
+#modal .mshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+#modal .counter{position:absolute;top:16px;inset-inline-start:16px;background:rgba(20,10,14,.65);color:#fff;border-radius:999px;padding:3px 16px;font-size:14px;font-weight:600;z-index:3}
+#modal .close{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:none;background:rgba(20,10,14,.65);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+#modal .mnav{position:absolute;top:46%;z-index:3;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,253,248,.92);color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+#modal .mnav.prev{inset-inline-start:14px}
+#modal .mnav.next{inset-inline-end:14px}
+#modal .mbody{padding:24px 28px 28px}
+#modal .mbody h3{font-size:25px;font-weight:700}
+#modal .mbody .mcat{margin:8px 0}
+#modal .mbody p{color:var(--muted)}
+#modal .mactions{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+#modal .visit{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--cta);color:var(--cta);border-radius:999px;padding:9px 24px;font-weight:700}
+html[data-theme="dark"] #modal .visit{color:#E8A7B4;border-color:#E8A7B4}
+
+@media(max-width:820px){
+  .cover{height:230px}
+  .cover-title .script{font-size:46px}
+  .cover-title .serif{font-size:36px}
+  .avatar{width:104px;height:104px;font-size:44px;margin-top:-52px}
+  .hero-id h1{font-size:30px}
+  .hero-main{flex-wrap:wrap}
+  .stats{gap:44px}
+  .values,.contact{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:30px 14px}
+  .steps::before{display:none}
+  .about-meta{grid-template-columns:1fr}
+  .arrow{display:none}
+  #sticky nav{gap:16px}
+  #modal .mshot{height:300px}
+  h2.sec-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header id="sticky">
+  <div class="in">
+    <a class="who" href="#top"><span class="avatar-sm">م</span> ميرنا</a>
+    <nav id="mainNav">
+      <a href="#services">الخدمات</a>
+      <a href="#projects">هنا حكاية كل مشروع!</a>
+      <a href="#process">طريقة عملي</a>
+      <a href="#about">نبذة</a>
+    </nav>
+    <a class="btn-cta" href="https://wa.me/201017238942" target="_blank" rel="noopener">راسلني</a>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="cover">
+      <div class="cover-tools">
+        <button id="themeBtn" aria-label="الوضع الليلي" title="الوضع الليلي">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="shareBtn" aria-label="مشاركة" title="مشاركة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        </button>
+      </div>
+      <div class="cover-title" dir="ltr">
+        <div class="script">Web</div>
+        <div class="brush"><span class="serif">Developer</span></div>
+      </div>
+    </div>
+    <div class="hero-main">
+      <div class="avatar">م<span class="dot"></span></div>
+      <div class="hero-id">
+        <h1>ميرنا</h1>
+        <div class="role" dir="ltr" style="text-align:right">Web Designer &amp; Developer</div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn-cta" href="https://wa.me/201017238942" target="_blank" rel="noopener">راسلني</a>
+      </div>
+    </div>
+    <p class="tagline">ببني مواقع وصفحات هبوط <b>تبيع</b>، مش بس شكل حلو</p>
+    <div class="meta-row">
+      <span class="avail"><i></i>أقبل مشاريع حرة</span>
+      <span>📍 <span dir="ltr">Remotely - Freelance</span></span>
+      <span>🕐 الرد خلال يوم</span>
+    </div>
+    <div class="stats">
+      <div><div class="num">+184</div><div class="lbl">موقع منشور</div></div>
+      <div><div class="num">8</div><div class="lbl">مجالات</div></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="sec-title">ماذا أقدّم</h2>
+    <p class="sec-sub">إيه اللي أقدر أساعدك فيه؟</p>
+    <div class="car-wrap">
+      <button class="arrow prev" data-car="svcCar" data-dir="prev" aria-label="السابق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="car" id="svcCar"></div>
+      <button class="arrow next" data-car="svcCar" data-dir="next" aria-label="التالي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="dots" data-dots="svcCar"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section>
+    <div class="marquee-box">
+      <div class="lbl">مجالات شغلي</div>
+      <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="proj-head">
+      <div>
+        <h2 class="sec-title">هنا حكاية كل مشروع!</h2>
+        <p class="sec-sub" id="projSub"></p>
+      </div>
+      <div class="filter-box">
+        <button id="showAll">اعرض الكل</button>
+        <label for="catFilter">المجال</label>
+        <select id="catFilter"></select>
+      </div>
+    </div>
+    <div id="blocks"></div>
+  </section>
+
+  <!-- VALUES -->
+  <section id="values">
+    <h2 class="sec-title">إيه اللي يميز شغلي</h2>
+    <div class="values">
+      <div class="value">
+        <div class="q">”</div>
+        <p>موقعك بيبقى لايف وجاهز يستقبل طلبات على واتساب من أول يوم، من غير اشتراكات شهرية.</p>
+        <h3>نشر سريع</h3>
+      </div>
+      <div class="value">
+        <div class="q">”</div>
+        <p>كل موقع بيتعمل على مقاس نشاطك: ألوانك، منتجاتك، وطريقة طلب تناسب عملائك.</p>
+        <h3>تصميم على مقاسك</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="proc-head">
+      <h2 class="sec-title">طريقة عملي</h2>
+      <span class="note">من أول رسالة حتى التسليم</span>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>فهم المشروع</h3><p>بنفهم نشاطك وعملائك وهدف الموقع</p></div>
+      <div class="step"><div class="n">2</div><h3>التصميم</h3><p>شكل وألوان على هوية نشاطك</p></div>
+      <div class="step"><div class="n">3</div><h3>البناء والنشر</h3><p>الموقع بيتبني ويتنشر لايف</p></div>
+      <div class="step"><div class="n">4</div><h3>التسليم والدعم</h3><p>رابط جاهز وشرح بسيط للإدارة</p></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="sec-title">مهارات</h2>
+    <div class="skills" dir="ltr" style="justify-content:flex-end">
+      <span>Landing Pages</span><span>E-commerce</span><span>Dashboards</span>
+      <span>RTL Arabic Design</span><span>WhatsApp Orders</span><span>AI Chatbots</span>
+      <span>SEO Basics</span><span>Fast Delivery</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <h2>وأخيرًا أنا ميرنا، بحب أشوف الموقع شغال وبيبيع مش بس شكله حلو</h2>
+    <p>بالنسبالي الموقع مش مجرد صفحات وشكل، هو واجهة شغلك اللي بتستقبل العميل وتقنعه يطلب. بنيت ونشرت أكتر من 184 موقع في مجالات مختلفة: متاجر ومطاعم ولوحات تحكم وخدمات، وكل مشروع بيتعمل بهدف واحد: يحول الزائر لعميل.</p>
+    <div class="about-meta">
+      <div><div class="k">المكان</div><div class="v" dir="ltr" style="text-align:right">Remotely - Freelance</div></div>
+      <div><div class="k">الرد</div><div class="v">خلال يوم</div></div>
+      <div><div class="k">الحالة</div><div class="v">متاح من الآن</div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact">
+      <form id="waForm">
+        <div class="field">
+          <label for="fName">الاسم</label>
+          <input id="fName" type="text" placeholder="اسمك" required>
+        </div>
+        <div class="field">
+          <label for="fPhone">رقم الواتساب</label>
+          <input id="fPhone" type="tel" placeholder="01xxxxxxxxx" required>
+        </div>
+        <div class="field">
+          <label for="fType">نوع المشروع</label>
+          <select id="fType">
+            <option>صفحة هبوط</option>
+            <option>متجر إلكتروني</option>
+            <option>موقع مطعم / كافيه</option>
+            <option>لوحة تحكم</option>
+            <option>موقع شركة / خدمات</option>
+            <option>شات بوت</option>
+            <option>حاجة تانية</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fMsg">رسالتك</label>
+          <textarea id="fMsg" placeholder="احكيلي عن مشروعك..."></textarea>
+        </div>
+        <button class="btn-cta" type="submit">إرسال على واتساب</button>
+      </form>
+      <div class="side">
+        <h2>هل لديك مشروع؟</h2>
+        <p>راسلني على واتساب.</p>
+        <a class="btn-cta" href="https://wa.me/201017238942" target="_blank" rel="noopener">راسلني على واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>بورتفوليو ميرنا — آخر تحديث ديسمبر 2026</footer>
+</div>
+
+<!-- MODAL -->
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="backdrop" id="modalBackdrop"></div>
+  <div class="box">
+    <div class="mshot">
+      <div class="initial" id="mInitial">م</div>
+      <img id="mImg" alt="">
+      <span class="counter" id="mCounter"></span>
+      <button class="close" id="mClose" aria-label="إغلاق">✕</button>
+      <button class="mnav prev" id="mPrev" aria-label="السابق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="mnav next" id="mNext" aria-label="التالي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+    <div class="mbody">
+      <h3 id="mName"></h3>
+      <div class="mcat"><span class="chip" id="mCat"></span></div>
+      <p id="mDesc"></p>
+      <div class="mactions">
+        <a class="visit" id="mVisit" href="#" target="_blank" rel="noopener">زيارة الموقع</a>
+        <a class="btn-cta" href="https://wa.me/201017238942" target="_blank" rel="noopener">تواصل معي</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA = "https://wa.me/201017238942";
+const shot = url => "https://s.wordpress.com/mshots/v1/" + encodeURIComponent(url) + "?w=600";
+
+/* ===== Services ===== */
+const ICONS = {
+  landing:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6M7 17h4"/></svg>',
+  cart:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>',
+  dash:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg>',
+  food:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M5 17a7 7 0 0 1 14 0M12 10V8M10.5 8h3M3 21h18"/></svg>',
+  biz:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h2M8 11h2M8 15h2M12 7h0M12 11h0M12 15h0"/></svg>',
+  chat:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg>'
+};
+const SERVICES = [
+  {icon:'landing', title:'Landing Pages', desc:'صفحات هبوط سريعة مصممة تحول الزائر لعميل وطلباتها على واتساب'},
+  {icon:'cart', title:'E-commerce Stores', desc:'متاجر إلكترونية كاملة بسلة ودفع عند الاستلام'},
+  {icon:'dash', title:'Dashboards', desc:'لوحات تحكم لإدارة شغلك وأرقامك في مكان واحد'},
+  {icon:'food', title:'Restaurants & Cafes', desc:'مواقع ومنيوهات مطاعم وكافيهات بطلب أونلاين'},
+  {icon:'biz', title:'Business Websites', desc:'مواقع شركات وخدمات تعرض شغلك باحتراف'},
+  {icon:'chat', title:'AI Chatbots', desc:'شات بوت يرد على عملائك ويعرض نماذج شغلك'}
+];
+document.getElementById('svcCar').innerHTML = SERVICES.map(s =>
+  `<div class="svc"><div class="ic">${ICONS[s.icon]}</div><h3 dir="ltr" style="text-align:right">${s.title}</h3><p>${s.desc}</p></div>`
+).join('');
+
+/* ===== Marquee ===== */
+const CATS = ['متاجر إلكترونية','مطاعم وكافيهات','لوحات تحكم','ذكاء اصطناعي','خدمات وأعمال','تعليمي','صحة وجمال','صفحات هبوط'];
+const pills = CATS.map(c => `<span class="pill">${c}</span>`).join('');
+document.getElementById('marqueeTrack').innerHTML = pills + pills;
+
+/* ===== Projects data ===== */
+const BLOCKS = [
+{ id:'mine', cat:'مشاريعي', title:'مشاريعي الخاصة', featured:true, total:6,
+  desc:'دي مشاريعي أنا اللي بنيتها وبشغّلها بنفسي: منصة صفحات هبوط، متجر منتجات رقمية، كورس تعليمي، وبوتات بترد على العملاء. كل مشروع فيهم شغال لايف دلوقتي وتقدر تجربه بنفسك.',
+  items:[
+    {name:'صفحتي', url:'https://safhati-mocha.vercel.app/', desc:'منصة صفحات هبوط للمتاجر والخدمات، طلبات واتساب'},
+    {name:'متجر المنتجات الرقمية', url:'https://digital-products-store-sigma.vercel.app/', desc:'30 منتج رقمي جاهز للبيع'},
+    {name:'كورس الشبكات', url:'https://network-course-theta.vercel.app/', desc:'12 درس + حاسبة Subnetting + اختبارات'},
+    {name:'شات خدمة العملاء', url:'https://muse-api-chatbot.vercel.app/', desc:'شات بيعرض نماذج الشغل جوا المحادثة'},
+    {name:'بوت عملاء الإيميل', url:'https://email-customer-bot.vercel.app/', desc:'يرد على العملاء ويحجز لوحده'},
+    {name:'بوت AI Tech Advisor', url:'https://ai-tech-advisor-bot.vercel.app/', desc:'مستشار أجهزة على تيليجرام'}
+  ]},
+{ id:'stores', cat:'متاجر', title:'متاجر إلكترونية', total:40,
+  desc:'متاجر كاملة لمنتجات مختلفة: أزياء، ساعات، مجوهرات، شوكولاتة وكوتشيات. كل متجر فيه عرض منتجات وسلة وطريقة طلب سهلة، والتصميم على هوية البراند نفسه.',
+  items:[
+    {name:'Astra Streetwear', url:'https://astra-streetwear-topaz.vercel.app/', desc:'متجر ملابس ستريت وير بتصميم جريء'},
+    {name:'Noir Gold Chocolate', url:'https://noir-gold-chocolate.vercel.app', desc:'متجر شوكولاتة فاخرة بهوية سودا وذهبي'},
+    {name:'Tempus Watches', url:'https://tempus-watches.vercel.app', desc:'متجر ساعات فاخرة بعرض أنيق'},
+    {name:'Molten Gold Jewelry', url:'https://molten-gold-jewelry.vercel.app', desc:'متجر مجوهرات ذهبية بتصميم راقي'},
+    {name:'Premium Fashion Store', url:'https://061-premium-fashion-store.vercel.app', desc:'متجر أزياء بريميوم بتشكيلات موسمية'},
+    {name:'Sneakers Store', url:'https://062-sneakers-store.vercel.app', desc:'متجر كوتشيات بعرض منتجات وسلة شراء'}
+  ]},
+{ id:'food', cat:'مطاعم وكافيهات', title:'مطاعم وكافيهات', total:17,
+  desc:'مواقع مطاعم وكافيهات بمنيوهات واضحة وصور تشهي، من مطاعم شرقية لكافيهات قهوة مختصة وبرجر. الهدف إن العميل يشوف المنيو ويطلب في ثواني.',
+  items:[
+    {name:'Hekayh Restaurant', url:'https://hekayh-restaurant.vercel.app', desc:'موقع مطعم شرقي بمنيو وعرض أطباق'},
+    {name:'Swirl Coffee', url:'https://swirl-coffee.vercel.app', desc:'موقع كافيه قهوة مختصة بهوية دافئة'},
+    {name:'Plate Restaurant', url:'https://plate-restaurant.vercel.app', desc:'موقع مطعم بمنيو تفاعلي وحجز طاولات'},
+    {name:'Tavola Restaurant Menu', url:'https://tavola-restaurant-menu.vercel.app', desc:'منيو مطعم إيطالي بتصميم أنيق'},
+    {name:'Tall Order Burger', url:'https://tall-order-burger.vercel.app', desc:'موقع مطعم برجر بطلب أونلاين'},
+    {name:'Interactive Restaurant Menu', url:'https://098-interactive-restaurant-menu.vercel.app', desc:'منيو تفاعلي بأقسام وأسعار واضحة'}
+  ]},
+{ id:'dash', cat:'لوحات تحكم', title:'لوحات تحكم', total:36,
+  desc:'لوحات تحكم لإدارة الشغل والأرقام: CRM للمبيعات والعملاء، إدارة عيادات، بيت ذكي، ومتابعة مالية. رسوم بيانية وجداول وتنبيهات في مكان واحد.',
+  items:[
+    {name:'Sylva CRM Sales', url:'https://sylva-crm-sales.vercel.app', desc:'لوحة CRM لمتابعة المبيعات والعملاء'},
+    {name:'Smart Home Security — WARDEN', url:'https://smart-home-security-lyart.vercel.app', desc:'لوحة أمان بيت ذكي وكاميرات وتنبيهات'},
+    {name:'Hovira Smart Home', url:'https://hovira-smart-home.vercel.app', desc:'لوحة تحكم بيت ذكي وإضاءة وأجهزة'},
+    {name:'Clinic CRM', url:'https://clinic-crm-hazel.vercel.app', desc:'إدارة عيادة: حجوزات ومرضى ومتابعة'},
+    {name:'Finance Dashboard', url:'https://finance-dashboard-three-navy-15.vercel.app', desc:'لوحة مالية بمصاريف وإيرادات ورسوم'},
+    {name:'Sales Dashboard', url:'https://072-sales-dashboard.vercel.app', desc:'لوحة مبيعات بمؤشرات أداء وتقارير'}
+  ]},
+{ id:'ai', cat:'ذكاء اصطناعي', title:'أدوات ذكاء اصطناعي', total:20,
+  desc:'أدوات ومنصات ذكاء اصطناعي: كتابة محتوى، توليد صور، خدمة عملاء، وبناء سيرة ذاتية. واجهات بسيطة تخلي أي حد يستخدم الأداة من أول مرة.',
+  items:[
+    {name:'AI Writing Assistant', url:'https://002-ai-writing-assistant.vercel.app', desc:'مساعد كتابة محتوى بالذكاء الاصطناعي'},
+    {name:'AI Image Generator', url:'https://003-ai-image-generator.vercel.app', desc:'توليد صور من وصف نصي'},
+    {name:'AI Customer Support', url:'https://007-ai-customer-support.vercel.app', desc:'دعم عملاء آلي يرد على الأسئلة'},
+    {name:'AI Resume Builder', url:'https://041-ai-resume-builder.vercel.app', desc:'بناء سيرة ذاتية احترافية في دقائق'},
+    {name:'AI Pdf Chat Tool', url:'https://045-ai-pdf-chat-tool.vercel.app', desc:'اسأل أي ملف PDF وخد إجابات منه'},
+    {name:'AI Product Description Generator', url:'https://049-ai-product-description-generator.vercel.app', desc:'وصف منتجات جاهز للمتاجر'}
+  ]},
+{ id:'biz', cat:'خدمات وأعمال', title:'خدمات وأعمال', total:46,
+  desc:'مواقع ومنصات للشركات والخدمات: عقارات، وكالات إبداعية، حجز مواعيد، فواتير، ومنصات عمل حر. كل موقع مصمم يقنع العميل ويوصله لخطوة التواصل.',
+  items:[
+    {name:'Real Estate Agency', url:'https://032-real-estate-agency.vercel.app', desc:'موقع شركة عقارات بعرض وحدات وبحث'},
+    {name:'Creative Agency', url:'https://036-creative-agency.vercel.app', desc:'موقع وكالة إبداعية بعرض أعمال وخدمات'},
+    {name:'Fintech Banking App', url:'https://021-fintech-banking-app.vercel.app', desc:'منصة خدمات مالية وبنكية رقمية'},
+    {name:'Appointment Booking System', url:'https://057-appointment-booking-system.vercel.app', desc:'نظام حجز مواعيد أونلاين'},
+    {name:'Freelancer Marketplace', url:'https://081-freelancer-marketplace.vercel.app', desc:'منصة عمل حر تربط العميل بالمستقل'},
+    {name:'Invoice Generator', url:'https://056-invoice-generator.vercel.app', desc:'إنشاء فواتير احترافية بسرعة'}
+  ]},
+{ id:'edu', cat:'تعليمي', title:'منصات تعليمية', total:4,
+  desc:'منصات كورسات وتعليم أونلاين: دروس منظمة، متابعة تقدم، واختبارات. مصممة تخلي الطالب يكمل للآخر.',
+  items:[
+    {name:'Online Learning Platform', url:'https://025-online-learning-platform.vercel.app', desc:'منصة تعليم أونلاين بكورسات ودروس'},
+    {name:'Programming Bootcamp', url:'https://026-programming-bootcamp.vercel.app', desc:'معسكر تعليم برمجة للمبتدئين'},
+    {name:'Language Learning App', url:'https://027-language-learning-app.vercel.app', desc:'تطبيق تعليم لغات بدروس تفاعلية'},
+    {name:'Online Course Marketplace', url:'https://083-online-course-marketplace.vercel.app', desc:'سوق كورسات أونلاين بتصنيفات وبحث'}
+  ]},
+{ id:'health', cat:'صحة وجمال', title:'صحة وجمال', total:8,
+  desc:'مواقع عيادات وتطبيقات صحة وجمال: أسنان، لياقة، تغذية، وسجلات صحية. تصميم نضيف يطمن العميل ويشجعه يحجز.',
+  items:[
+    {name:'Lumina Dental', url:'https://lumina-dental.vercel.app', desc:'موقع عيادة أسنان بحجز وخدمات'},
+    {name:'AI Glam Beauty', url:'https://ai-glam-beauty.vercel.app', desc:'منصة جمال وعناية بالذكاء الاصطناعي'},
+    {name:'Healthcare Clinic', url:'https://030-healthcare-clinic.vercel.app', desc:'موقع عيادة طبية بأقسام وأطباء'},
+    {name:'Dental Clinic', url:'https://031-dental-clinic.vercel.app', desc:'موقع عيادة أسنان بعرض خدمات وأسعار'},
+    {name:'Fitness App', url:'https://028-fitness-app.vercel.app', desc:'تطبيق لياقة وتمارين ومتابعة تقدم'},
+    {name:'Vivra Health App', url:'https://vivra-health-app.vercel.app', desc:'تطبيق صحة ومتابعة نشاط يومي'}
+  ]},
+{ id:'other', cat:'أخرى', title:'مشاريع متنوعة', total:13,
+  desc:'مشاريع في مجالات تانية: فنادق، تصوير، سفر، وأفراح. كل مشروع تجربة جديدة وتصميم على مقاس فكرته.',
+  items:[
+    {name:'Luxury Hotel', url:'https://040-luxury-hotel.vercel.app', desc:'موقع فندق فاخر بغرف وحجز'},
+    {name:'Photography Portfolio', url:'https://038-photography-portfolio.vercel.app', desc:'معرض أعمال مصور فوتوغرافي'},
+    {name:'Travel Planner', url:'https://095-travel-planner.vercel.app', desc:'مخطط رحلات سفر ووجهات'},
+    {name:'Wedding Planning Website', url:'https://096-wedding-planning-website.vercel.app', desc:'موقع تنظيم أفراح ومناسبات'},
+    {name:'Fern Reef', url:'https://fern-reef.vercel.app', desc:'تجربة بصرية لعالم تحت الماء'},
+    {name:'Temple Bells', url:'https://temple-bells.vercel.app', desc:'تجربة تفاعلية بأجواء هادية'}
+  ]}
+];
+
+const blocksEl = document.getElementById('blocks');
+blocksEl.innerHTML = BLOCKS.map((b, bi) => `
+  <div class="block" data-block="${b.id}">
+    ${b.featured ? '<span class="badge">مشروع مميز</span>' : ''}
+    <h3>${b.title}</h3>
+    <p class="desc">${b.desc}</p>
+    <div class="tags"><span class="chip">${b.cat}</span><span class="count">${b.total} أعمال</span></div>
+    <div class="car-wrap">
+      <button class="arrow prev" data-car="car-${b.id}" data-dir="prev" aria-label="السابق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="car" id="car-${b.id}">
+        ${b.items.map((it, ii) => `
+        <div class="work" data-block-idx="${bi}" data-item-idx="${ii}" role="button" tabindex="0">
+          <div class="shot"><div class="initial">${it.name.charAt(0)}</div><img loading="lazy" src="${shot(it.url)}" alt="${it.name}" onerror="this.remove()"></div>
+          <div class="info"><h4>${it.name}</h4><p>${it.desc}</p></div>
+        </div>`).join('')}
+      </div>
+      <button class="arrow next" data-car="car-${b.id}" data-dir="next" aria-label="التالي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="dots" data-dots="car-${b.id}"></div>
+    </div>
+  </div>`).join('');
+
+/* ===== Filter ===== */
+const filterEl = document.getElementById('catFilter');
+const subEl = document.getElementById('projSub');
+const showAllBtn = document.getElementById('showAll');
+filterEl.innerHTML = '<option value="all">كل المجالات (184)</option>' +
+  BLOCKS.map(b => `<option value="${b.id}">${b.cat} (${b.total})</option>`).join('');
+function applyFilter(){
+  const v = filterEl.value;
+  let shownSamples = 0, shownBlocks = 0;
+  BLOCKS.forEach(b => {
+    const el = document.querySelector(`[data-block="${b.id}"]`);
+    const show = v === 'all' || v === b.id;
+    el.style.display = show ? '' : 'none';
+    if (show){ shownSamples += b.items.length; shownBlocks++; }
+  });
+  if (v === 'all'){
+    subEl.textContent = `${shownSamples} نموذج مختار من 184 موقع منشور عبر 8 مجالات + مشاريعي`;
+    showAllBtn.style.display = 'none';
+  } else {
+    const b = BLOCKS.find(x => x.id === v);
+    subEl.textContent = `${b.items.length} نماذج من ${b.total} عمل في مجال ${b.cat}`;
+    showAllBtn.style.display = 'inline';
+  }
+  document.querySelectorAll('.car').forEach(updateDots);
+}
+filterEl.addEventListener('change', applyFilter);
+showAllBtn.addEventListener('click', () => { filterEl.value = 'all'; applyFilter(); });
+
+/* ===== Carousel arrows + dots ===== */
+function pageCount(car){
+  return Math.max(1, Math.round(car.scrollWidth / car.clientWidth));
+}
+function updateDots(car){
+  const dotsEl = document.querySelector(`[data-dots="${car.id}"]`);
+  if (!dotsEl) return;
+  const pages = pageCount(car);
+  const max = car.scrollWidth - car.clientWidth;
+  const progress = max > 0 ? Math.abs(car.scrollLeft) / max : 0;
+  const active = Math.min(pages - 1, Math.round(progress * (pages - 1)));
+  dotsEl.innerHTML = Array.from({length: pages}, (_, i) =>
+    `<i class="${i === active ? 'on' : ''}"></i>`).join('');
+}
+document.querySelectorAll('.car').forEach(car => {
+  car.addEventListener('scroll', () => updateDots(car), {passive:true});
+  updateDots(car);
+});
+window.addEventListener('resize', () =>
+  document.querySelectorAll('.car').forEach(updateDots));
+document.querySelectorAll('.arrow').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const car = document.getElementById(btn.dataset.car);
+    const step = car.clientWidth * 0.85;
+    // RTL: next items are to the left
+    car.scrollBy({left: btn.dataset.dir === 'next' ? -step : step, behavior:'smooth'});
+  });
+});
+applyFilter();
+
+/* ===== Modal ===== */
+const modal = document.getElementById('modal');
+let curBlock = 0, curItem = 0;
+function openModal(bi, ii){
+  curBlock = bi; curItem = ii;
+  renderModal();
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function renderModal(){
+  const b = BLOCKS[curBlock], it = b.items[curItem];
+  document.getElementById('mInitial').textContent = it.name.charAt(0);
+  const img = document.getElementById('mImg');
+  img.style.display = '';
+  img.src = shot(it.url);
+  img.alt = it.name;
+  img.onerror = () => { img.style.display = 'none'; };
+  document.getElementById('mCounter').textContent = `${curItem + 1} / ${b.items.length}`;
+  document.getElementById('mName').textContent = it.name;
+  document.getElementById('mCat').textContent = b.cat;
+  document.getElementById('mDesc').textContent = it.desc;
+  document.getElementById('mVisit').href = it.url;
+}
+function stepModal(dir){
+  const len = BLOCKS[curBlock].items.length;
+  curItem = (curItem + dir + len) % len;
+  renderModal();
+}
+document.querySelectorAll('.work').forEach(card => {
+  const open = () => openModal(+card.dataset.blockIdx, +card.dataset.itemIdx);
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+});
+document.getElementById('mClose').addEventListener('click', closeModal);
+document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+document.getElementById('mNext').addEventListener('click', () => stepModal(1));
+document.getElementById('mPrev').addEventListener('click', () => stepModal(-1));
+document.addEventListener('keydown', e => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft') stepModal(1);
+  if (e.key === 'ArrowRight') stepModal(-1);
+});
+
+/* ===== Sticky header + nav active ===== */
+const sticky = document.getElementById('sticky');
+window.addEventListener('scroll', () => {
+  sticky.classList.toggle('show', window.scrollY > 420);
+}, {passive:true});
+const navLinks = document.querySelectorAll('#mainNav a');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting){
+      navLinks.forEach(a => a.classList.toggle('active',
+        a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, {rootMargin:'-35% 0px -55% 0px'});
+['services','projects','process','about'].forEach(id =>
+  spy.observe(document.getElementById(id)));
+
+/* ===== Theme + share ===== */
+const savedTheme = localStorage.getItem('merna-theme');
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('merna-theme', next);
+});
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const data = {title:'بورتفوليو ميرنا', text:'بورتفوليو ميرنا — Web Designer & Developer', url: location.href};
+  if (navigator.share){ try { await navigator.share(data); } catch(e){} }
+  else { try { await navigator.clipboard.writeText(location.href); alert('اتنسخ الرابط'); } catch(e){} }
+});
+
+/* ===== WhatsApp form ===== */
+document.getElementById('waForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const type = document.getElementById('fType').value;
+  const msg = document.getElementById('fMsg').value.trim();
+  const text = `أهلاً ميرنا، أنا ${name}.\nرقم الواتساب: ${phone}\nنوع المشروع: ${type}` +
+    (msg ? `\nرسالتي: ${msg}` : '');
+  window.open(WA + '?text=' + encodeURIComponent(text), '_blank');
+});
+</script>
+</body>
+</html>
